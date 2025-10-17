@@ -19,7 +19,11 @@ export default defineConfig({
       const outputDir = path.resolve(wxt.config.outDir);
       const zipPath = path.resolve('dist', zipName);
       console.info(`📦 Zipping ${outputDir} → ${zipPath}`);
-      execSync(`cd dist && zip -r ${zipName} .`, { stdio: 'inherit' });
+      const tempDir = path.resolve('dist', zipName.replace('.zip', ''));
+      execSync(`mkdir -p "${tempDir}"`, { stdio: 'inherit' });
+      execSync(`cp -r dist/chrome-mv3/* "${tempDir}/"`, { stdio: 'inherit' });
+      execSync(`cd dist && zip -r ${zipName} ${zipName.replace('.zip', '')}`, { stdio: 'inherit' });
+      execSync(`rm -rf "${tempDir}"`, { stdio: 'inherit' });
     },
   },
 });
