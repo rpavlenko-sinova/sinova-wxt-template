@@ -164,6 +164,12 @@ export default [
     },
   },
   {
+    files: ['wxt.config.ts'],
+    rules: {
+      'no-restricted-imports': 'off',
+    },
+  },
+  {
     ignores: ['.output/', 'node_modules/', '*.config.js', '*.config.mjs', '.wxt/', '.husky/'],
   },
 ];
